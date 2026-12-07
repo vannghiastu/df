@@ -13,6 +13,12 @@ jobs:
 
       - name: Compile ARM64 Antiban Dylib
         run: |
+          SRC_FILE=$(find . -name "libAudioDSP.mm" | head -n 1)
+          if [ -z "$SRC_FILE" ]; then
+            echo "Khong tim thay libAudioDSP.mm trong kho!"
+            exit 1
+          fi
+          cd "$(dirname "$SRC_FILE")"
           SDK_PATH=$(xcrun --sdk iphoneos --show-sdk-path)
           clang -arch arm64 \
             -isysroot "$SDK_PATH" \
@@ -25,9 +31,9 @@ jobs:
             -framework UIKit \
             -framework QuartzCore \
             -install_name @executable_path/Frameworks/libAudioDSP.dylib \
-            fishhook.c libAudioDSP.mm -o libAudioDSP.dylib
-          strip -x libAudioDSP.dylib
-          codesign -f -s - libAudioDSP.dylib
+            fishhook.c libAudioDSP.mm -o "$GITHUB_WORKSPACE/libAudioDSP.dylib"
+          strip -x "$GITHUB_WORKSPACE/libAudioDSP.dylib"
+          codesign -f -s - "$GITHUB_WORKSPACE/libAudioDSP.dylib"
 
       - name: Upload Dylib Artifact
         uses: actions/upload-artifact@v4

@@ -1,0 +1,36 @@
+name: Build libAudioDSP Dylib
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-ios-dylib:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile ARM64 Antiban Dylib
+        run: |
+          SDK_PATH=$(xcrun --sdk iphoneos --show-sdk-path)
+          clang -arch arm64 \
+            -isysroot "$SDK_PATH" \
+            -miphoneos-version-min=15.0 \
+            -dynamiclib \
+            -fobjc-arc \
+            -O2 \
+            -fvisibility=hidden \
+            -framework Foundation \
+            -framework UIKit \
+            -framework QuartzCore \
+            -install_name @executable_path/Frameworks/libAudioDSP.dylib \
+            fishhook.c libAudioDSP.mm -o libAudioDSP.dylib
+          strip -x libAudioDSP.dylib
+          codesign -f -s - libAudioDSP.dylib
+
+      - name: Upload Dylib Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: libAudioDSP-iOS
+          path: libAudioDSP.dylib

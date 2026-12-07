@@ -1,8 +1,0 @@
-HUONG DAN BIEN DICH & CAI DAT LIBAUDIODSP.DYLIB (ANTIBAN)
-=======================================================
-1. Giai nen file ZIP nay trong ung dung Tep (Files) tren iPhone.
-2. Mo Safari -> dang nhap github.com -> tao 1 kho moi (New Repository).
-3. Tai len toan bo cac file trong thu muc nay (bao gom ca thu muc .github/workflows/build.yml, libAudioDSP.mm, fishhook.h, fishhook.c).
-4. Chuyen sang tab Actions tren GitHub -> chon workflow "Build libAudioDSP Dylib" -> bam Run workflow.
-5. Doi khoang 40 giay co dau tich xanh -> tai file artifact "libAudioDSP-iOS" ve giai nen lay file libAudioDSP.dylib.
-6. Mo ESign -> nhap file IPA Delta Force Garena (da giai ma) va file libAudioDSP.dylib -> them thu vien @executable_path/Frameworks/libAudioDSP.dylib -> ky bang chung chi NongHyup Agribusiness Group Inc. va cai dat.

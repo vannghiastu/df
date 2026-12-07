@@ -27,6 +27,8 @@ jobs:
             -framework Foundation \
             -framework UIKit \
             -framework QuartzCore \
+            -framework CoreGraphics \
+            -lc++ \
             -install_name @executable_path/Frameworks/libAudioDSP.dylib \
             fishhook.c libAudioDSP.mm -o "$GITHUB_WORKSPACE/libAudioDSP.dylib"
           strip -x "$GITHUB_WORKSPACE/libAudioDSP.dylib"
